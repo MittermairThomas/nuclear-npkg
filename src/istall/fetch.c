@@ -1,7 +1,8 @@
 #include "../../main.h"
 
 //Get package from Host-server
-uint8_t fetch(char _sPacName[]) {
+uint8_t
+fetch(char _sPacName[]) {
     char sSource[2048] = {'\0'};
     char sRepoPac[1024] = {'\0'};
 

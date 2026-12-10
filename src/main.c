@@ -2,7 +2,8 @@
 
 char sSourceRoot[1024] = "http://localhost:8000/";
 
-int main(int argc, char* argv[]) {
+int
+main(int argc, char* argv[]) {
     if (argc == 1)
         printf("\033[31mError: No argument\033[0m\n");
 
