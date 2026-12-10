@@ -3,8 +3,25 @@
 
 #include <stdint.h>
 
+//Path to lacal file
+extern char sLocalPac[2048];
+
+/*
+Prepares for install
+Prameter: Name of package
+Return:
+    0: Package has not been installed, continue
+    1: Package already installed, stop
+*/
 extern uint8_t prepInstall(char _sPacName[]);
+
+/*
+Installes file from server using lincurl
+Parameter: None
+Return:
+    0: Installed succsessfully
+    1: Error while installing
+*/
 extern uint8_t fetch(void);
-extern void addLocalPackageFile(char _sPacFile[]);
 
 #endif

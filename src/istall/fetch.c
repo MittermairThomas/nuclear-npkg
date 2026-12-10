@@ -1,5 +1,7 @@
 #include "../../main.h"
 
+char sLocalPac[2048] = {'\0'}; //Local path to package
+
 //Local directory for install
 static char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
 
@@ -8,7 +10,6 @@ static char sSourceRoot[1024] = "http://localhost:8000/";
 
 static char sRepoPac[1024] = {'\0'}; //Package witch .d.tar extension
 static char sSource[2048] = {'\0'}; //Link to package
-static char sLocalPac[2048] = {'\0'}; //Local path to package
 
 /*
 Prepares for install
@@ -97,15 +98,4 @@ fetch (void) {
     curl_easy_cleanup(pCurlHandler);
 
     return 0;
-}
-
-/*
-Creates local file to signal that package ist installed
-Parameter: Path to local file
-Return: None
-*/ 
-void
-addLocalPackageFile (char _sPacFile[]) {
-    FILE* packageFile = fopen(_sPacFile, "wb");
-    fclose(packageFile);
 }

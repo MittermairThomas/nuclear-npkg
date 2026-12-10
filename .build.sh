@@ -9,7 +9,7 @@ if [[ $buildArg == "clear" ]]; then
 
 elif [[ $buildArg == "compile" ]]; then
     mkdir -p bin
-    gcc -lcurl -Os -std=gnu11 -Wall -Wextra -pedantic -fwrapv ${srcfiles[@]} -o ./bin/npkg
+    gcc -lcurl -larchive -Os -std=gnu11 -Wall -Wextra -pedantic -fwrapv ${srcfiles[@]} -o ./bin/npkg
 
 elif [[ $buildArg == "startServer" ]]; then
     python3 -m http.server 8000 1>/dev/null 2>/dev/null

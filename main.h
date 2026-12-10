@@ -6,8 +6,11 @@
 //extern char sLocalPacDir[1024];
 
 //Includes
+#include "header/install/install.h"
 #include "header/install/fetch.h"
 
+#include <archive_entry.h>
+#include <archive.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
