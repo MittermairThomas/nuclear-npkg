@@ -6,6 +6,9 @@
 //Path to lacal file
 extern char sLocalPac[2048];
 
+//Package witch .d.tar extension
+extern char sPacArchive[1024];
+
 /*
 Prepares for install
 Prameter: Name of package

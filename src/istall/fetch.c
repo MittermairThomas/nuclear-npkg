@@ -1,6 +1,7 @@
 #include "../../main.h"
 
 char sLocalPac[2048] = {'\0'}; //Local path to package
+char sPacArchive[1024] = {'\0'}; //Package witch .d.tar extension
 
 //Local directory for install
 static char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
@@ -8,7 +9,6 @@ static char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
 //Online source server
 static char sSourceRoot[1024] = "http://localhost:8000/";
 
-static char sRepoPac[1024] = {'\0'}; //Package witch .d.tar extension
 static char sSource[2048] = {'\0'}; //Link to package
 
 /*
@@ -21,8 +21,8 @@ Return:
 uint8_t
 prepInstall (char _sPacName[]) {
     //Combinding stings
-    sprintf(sRepoPac, "%s.d.tar", _sPacName);
-    sprintf(sSource, "%s%s", sSourceRoot, sRepoPac);    
+    sprintf(sPacArchive, "%s.d.tar", _sPacName);
+    sprintf(sSource, "%s%s", sSourceRoot, sPacArchive);    
     sprintf(sLocalPac, "%s/%s", sLocalPacDir, _sPacName);
 
     //Check if package is already installed
@@ -73,7 +73,7 @@ fetch (void) {
         return 1;
     }
 
-    FILE* pFileHandler = fopen(sRepoPac, "wb");
+    FILE* pFileHandler = fopen(sPacArchive, "wb");
     if(pFileHandler == NULL) {
         printf("\033[31mError: Filehandler faild\033[0m\n");
         return 1;
