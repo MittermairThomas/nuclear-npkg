@@ -1,0 +1,7 @@
+Version 1
+...
+...
+
+destDir
+bin=/usr/bin
+info=/var/bpkg/paket1
