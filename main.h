@@ -2,7 +2,8 @@
 #define MAIN_H
 
 extern char sSourceRoot[1024];
-extern char sinstallDir[1024];
+extern char sInstallDir[1024];
+extern char sLocalPacDir[1024];
 
 //Actions
 #define ACT_ERROR         0

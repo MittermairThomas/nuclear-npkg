@@ -4,5 +4,6 @@
 #include <stdint.h>
 
 extern uint8_t fetch(char _sPacName[]);
+extern void addLocalPackageFile(char _sPacFile[]);
 
 #endif

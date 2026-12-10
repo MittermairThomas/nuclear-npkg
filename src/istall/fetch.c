@@ -1,10 +1,13 @@
 #include "../../main.h"
 
+char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
+
 //Get package from Host-server
 uint8_t
 fetch(char _sPacName[]) {
     char sSource[2048] = {'\0'};
     char sRepoPac[1024] = {'\0'};
+    char sLocalPac[1024] = {'\0'};
 
     long httpCode = 0;
 
@@ -27,7 +30,6 @@ fetch(char _sPacName[]) {
 
     returnCode = curl_easy_perform(pCurlHandler);
     if (returnCode != CURLE_OK) {
-        //printf("Error: Curl perform failed");
         printf("\033[31mError: %s\033[0m\n", curl_easy_strerror(returnCode));
         return 1;
     }
@@ -62,6 +64,16 @@ fetch(char _sPacName[]) {
     //Cleanup
     fclose(pFileHandler);
     curl_easy_cleanup(pCurlHandler);
+    
+    sprintf(sLocalPac, "%s/%s", sLocalPacDir, _sPacName);
+
+    addLocalPackageFile(sLocalPac);
 
     return 0;
+}
+
+void
+addLocalPackageFile(char _sPacFile[]) {
+    FILE* packageFile = fopen(_sPacFile, "wb");
+    fclose(packageFile);
 }

@@ -1,1 +1,5 @@
-1. Add system for tracking installed packages and thier versins
+1. Add system for tracking installed packages and thier versions
+2. Add funktion to print version
+3. Add system to remove and purge packages
+4. Add funktion to list packages
+5. Add funktion to update packages
