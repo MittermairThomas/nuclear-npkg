@@ -1,13 +1,14 @@
 #include "../../main.h"
 
 char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
+char sSourceRoot[1024] = "http://localhost:8000/";
 
 //Get package from Host-server
 uint8_t
 fetch(char _sPacName[]) {
     char sSource[2048] = {'\0'};
     char sRepoPac[1024] = {'\0'};
-    char sLocalPac[1024] = {'\0'};
+    char sLocalPac[2048] = {'\0'};
 
     long httpCode = 0;
 

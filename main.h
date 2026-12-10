@@ -1,9 +1,9 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-extern char sSourceRoot[1024];
-extern char sInstallDir[1024];
-extern char sLocalPacDir[1024];
+//extern char sSourceRoot[1024];
+//extern char sInstallDir[1024];
+//extern char sLocalPacDir[1024];
 
 //Includes
 #include "header/install/fetch.h"
