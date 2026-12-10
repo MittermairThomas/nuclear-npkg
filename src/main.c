@@ -15,6 +15,13 @@ uint8_t opt_purge = 0; //Used with -r, remove all configs etc.        ->flag: -P
 //This funktion desides what acion to perform based on input arguments
 void decideAction(int argc, char* argv[]);
 
+/*
+Main function
+Parameter: Inputs from terminal
+Return:
+    0: Succsess
+    1: Error
+*/
 int
 main (int argc, char* argv[]) {
     decideAction(argc, argv);
@@ -22,6 +29,11 @@ main (int argc, char* argv[]) {
     return 0;
 }
 
+/*
+Sets flags for action and options
+Parameter: Same inputs as "main"
+Return; None
+*/
 void
 decideAction (int argc, char* argv[]) {
     if (argc == 1) {

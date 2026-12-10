@@ -1,23 +1,53 @@
 #include "../../main.h"
 
-char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
-char sSourceRoot[1024] = "http://localhost:8000/";
+//Local directory for install
+static char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
 
-//Get package from Host-server
+//Online source server
+static char sSourceRoot[1024] = "http://localhost:8000/";
+
+static char sRepoPac[1024] = {'\0'}; //Package witch .d.tar extension
+static char sSource[2048] = {'\0'}; //Link to package
+static char sLocalPac[2048] = {'\0'}; //Local path to package
+
+/*
+Prepares for install
+Prameter: Name of package
+Return:
+    0: Package has not been installed, continue
+    1: Package already installed, stop
+*/
 uint8_t
-fetch(char _sPacName[]) {
-    char sSource[2048] = {'\0'};
-    char sRepoPac[1024] = {'\0'};
-    char sLocalPac[2048] = {'\0'};
+prepInstall (char _sPacName[]) {
+    //Combinding stings
+    sprintf(sRepoPac, "%s.d.tar", _sPacName);
+    sprintf(sSource, "%s%s", sSourceRoot, sRepoPac);    
+    sprintf(sLocalPac, "%s/%s", sLocalPacDir, _sPacName);
 
+    //Check if package is already installed
+    FILE* pacExists = fopen(sLocalPac, "r");
+    if (pacExists != NULL) {
+        printf("\033[31mError: Package %s already exists\033[0m\n", _sPacName);
+        return 1;
+    }
+
+    return 0;
+}
+
+/*
+Installes file from server using lincurl
+Parameter: None
+Return:
+    0: Installed succsessfully
+    1: Error while installing
+*/
+uint8_t
+fetch (void) {
     long httpCode = 0;
 
     CURLcode returnCode;
     
-    //Combining string and printing package and source
-    sprintf(sRepoPac, "%s.d.tar", _sPacName);
-    sprintf(sSource, "%s%s", sSourceRoot, sRepoPac);
-    printf("Installing: %s\nfrom: %s\n", _sPacName, sSource);
+    printf("Installing from: %s\n", sSource);
 
     CURL* pCurlHandler = curl_easy_init();
     if (pCurlHandler == NULL) {
@@ -65,16 +95,17 @@ fetch(char _sPacName[]) {
     //Cleanup
     fclose(pFileHandler);
     curl_easy_cleanup(pCurlHandler);
-    
-    sprintf(sLocalPac, "%s/%s", sLocalPacDir, _sPacName);
-
-    addLocalPackageFile(sLocalPac);
 
     return 0;
 }
 
+/*
+Creates local file to signal that package ist installed
+Parameter: Path to local file
+Return: None
+*/ 
 void
-addLocalPackageFile(char _sPacFile[]) {
+addLocalPackageFile (char _sPacFile[]) {
     FILE* packageFile = fopen(_sPacFile, "wb");
     fclose(packageFile);
 }
