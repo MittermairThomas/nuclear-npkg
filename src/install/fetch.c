@@ -27,7 +27,7 @@ prepInstall (char _sPacName[]) {
 
     //Check if package is already installed
     FILE* pacExists = fopen(sLocalPac, "r");
-    if (pacExists != NULL) {
+    if (pacExists != NULL && !opt_update) {
         printf("\033[31mError: Package %s already exists\033[0m\n", _sPacName);
         return 1;
     }
