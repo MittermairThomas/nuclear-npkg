@@ -4,7 +4,7 @@ char sLocalPac[2048] = {'\0'}; //Local path to package
 char sPacArchive[1024] = {'\0'}; //Package witch .d.tar extension
 
 //Local directory for install
-static char sLocalPacDir[1024] = "/home/thomas/projects/npkg/npkg.packages";
+static char sLocalPacDir[1024] = "/var/npkg.local";
 
 //Online source server
 static char sSourceRoot[1024] = "http://localhost:8000/";
@@ -33,6 +33,17 @@ prepInstall (char _sPacName[]) {
     }
 
     return 0;
+}
+
+/*
+Install indexfile from source server
+Parameter: None
+Return: None
+*/
+void
+getIndex(void) {
+    prepInstall("index");
+    fetch();
 }
 
 /*

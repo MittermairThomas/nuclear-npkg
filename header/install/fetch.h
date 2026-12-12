@@ -27,4 +27,11 @@ Return:
 */
 extern uint8_t fetch(void);
 
+/*
+Install indexfile from source server
+Parameter: None
+Return: None
+*/
+void getIndex(void);
+
 #endif
