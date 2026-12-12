@@ -21,6 +21,8 @@ Return:
 */
 uint8_t
 unPack(char _sTarFile[]) {
+    char sInstallDir[1024] = {'\0'};
+
     struct archive* pArchiveHandler = archive_read_new();
     struct archive_entry* pArchiveEntry;
 
@@ -33,8 +35,12 @@ unPack(char _sTarFile[]) {
     archive_read_support_format_tar(pArchiveHandler);
     archive_read_open_filename(pArchiveHandler, _sTarFile, 10240);
 
-    while (archive_read_next_header(pArchiveHandler, &pArchiveEntry) == ARCHIVE_OK)
+    
+    while (archive_read_next_header(pArchiveHandler, &pArchiveEntry) == ARCHIVE_OK) {
+        sprintf(sInstallDir, "/var/npkg.install/%s", archive_entry_pathname(pArchiveEntry));
+        archive_entry_set_pathname(pArchiveEntry, sInstallDir);
         archive_read_extract(pArchiveHandler, pArchiveEntry, 0);
+    }
 
     archive_read_free(pArchiveHandler);
     remove(sPacArchive);

@@ -22,7 +22,8 @@ uint8_t
 prepInstall (char _sPacName[]) {
     //Combinding stings
     sprintf(sPacArchive, "%s.d.tar", _sPacName);
-    sprintf(sSource, "%s%s", sSourceRoot, sPacArchive);    
+    sprintf(sSource, "%s%s", sSourceRoot, sPacArchive);
+    sprintf(sPacArchive, "/var/npkg.install/%s.d.tar", _sPacName);
     sprintf(sLocalPac, "%s/%s", sLocalPacDir, _sPacName);
 
     //Check if package is already installed
