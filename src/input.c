@@ -25,7 +25,8 @@ perform(void) {
     }
 
     else if (act_install) {
-        getIndex();
+        if(!
+        getIndex())
         if(!
         prepInstall(packages[0]))
         if(!

@@ -30,8 +30,10 @@ extern uint8_t fetch(void);
 /*
 Install indexfile from source server
 Parameter: None
-Return: None
+Return:
+    0: Succsess
+    1: Error
 */
-void getIndex(void);
+uint8_t getIndex(void);
 
 #endif
