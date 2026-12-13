@@ -16,7 +16,7 @@ Return:
     0: Package has not been installed, continue
     1: Package already installed, stop
 */
-extern uint8_t prepInstall(char _sPacName[]);
+extern uint8_t prepInstall(const char _sPacName[]);
 
 /*
 Installes file from server using lincurl

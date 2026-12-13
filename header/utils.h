@@ -19,4 +19,13 @@ Return:
 */
 uint8_t catFile(const char _sPath[]);
 
+/*
+Unpacks .tar file
+Parameter: Path to tarfile
+Return:
+    0: Succsess
+    1: Error
+*/
+extern uint8_t unPack(const char _sPath[]);
+
 #endif

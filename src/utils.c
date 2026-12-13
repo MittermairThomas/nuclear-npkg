@@ -8,7 +8,7 @@ Return:
     1: Error
 */
 uint8_t
-listDir(const char _sPath[]) {
+listDir (const char _sPath[]) {
     DIR *pDir = opendir(_sPath);
     if(pDir == NULL) {
         printf("\033[31mError: Dirhanler faild\033[0m\n");
@@ -39,7 +39,7 @@ Return:
     1: Error
 */
 uint8_t
-catFile(const char _sPath[]) {
+catFile (const char _sPath[]) {
     FILE* pFileHandler = fopen(_sPath, "rb");
     if (pFileHandler == NULL) {
         printf("\033[31mError: Filehanler faild\033[0m\n");
@@ -53,6 +53,42 @@ catFile(const char _sPath[]) {
         fwrite(buffer, 1, n, stdout);
 
     fclose(pFileHandler);
+
+    return 0;
+}
+
+/*
+Unpacks .tar file
+Parameter: path to tarfile
+Return:
+    0: Succsess
+    1: Error
+*/
+uint8_t
+unPack (const char _sPath[]) {
+    char sInstallDir[1024] = {'\0'};
+
+    struct archive* pArchiveHandler = archive_read_new();
+    struct archive_entry* pArchiveEntry;
+
+    if (pArchiveHandler == NULL) {
+        printf("\033[31mError: Could not open tar file\033[0m\n");
+        return 1;
+    }
+    
+    //Initialize and open file
+    archive_read_support_format_tar(pArchiveHandler);
+    archive_read_open_filename(pArchiveHandler, _sPath, 10240);
+
+    
+    while (archive_read_next_header(pArchiveHandler, &pArchiveEntry) == ARCHIVE_OK) {
+        sprintf(sInstallDir, "/var/npkg.install/%s", archive_entry_pathname(pArchiveEntry));
+        archive_entry_set_pathname(pArchiveEntry, sInstallDir);
+        archive_read_extract(pArchiveHandler, pArchiveEntry, 0);
+    }
+
+    archive_read_free(pArchiveHandler);
+    remove(sPacArchive);
 
     return 0;
 }

@@ -9,7 +9,7 @@ uint8_t act_remove = 0; //Remove package             ->flag: -r
 uint8_t act_version = 0; //Print version of npkg     ->flag: -v
 
 //These flags give options for the actions
-uint8_t opt_local = 0; //Used with -l                                 ->flag: -L
+uint8_t opt_local = 1; //Used with -l                                 ->flag: -L
 uint8_t opt_repo = 0; //Used with -l                                  ->flag: -R
 uint8_t opt_update = 0; //Used for updating package, combined with -i ->flag: -U
 uint8_t opt_purge = 0; //Used with -r, remove all configs etc.        ->flag: -P
@@ -116,6 +116,7 @@ decideAction (int argc, char* argv[]) {
                     break;
 
                 case 'R':
+                    opt_local = 0;
                     opt_repo = 1;
                     break;
 

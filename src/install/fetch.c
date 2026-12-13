@@ -19,7 +19,7 @@ Return:
     1: Package already installed, stop
 */
 uint8_t
-prepInstall (char _sPacName[]) {
+prepInstall (const char _sPacName[]) {
     //Combinding stings
     sprintf(sPacArchive, "%s.d.tar", _sPacName);
     sprintf(sSource, "%s%s", sSourceRoot, sPacArchive);
