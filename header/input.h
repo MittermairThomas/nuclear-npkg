@@ -35,8 +35,10 @@ extern void decidePac(int argc, char* argv[]);
 /*
 Perfors Action based on flags
 Parameter: None
-Return: None
+Return:
+    0: Sucsess
+    1: Error
 */
-void perform(void);
+uint8_t perform(void);
 
 #endif

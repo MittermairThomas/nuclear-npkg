@@ -17,21 +17,27 @@ uint8_t opt_purge = 0; //Used with -r, remove all configs etc.        ->flag: -P
 /*
 Perfors Action based on flags
 Parameter: None
-Return: None
+Return:
+    0: Sucsess
+    1: Error
 */
-void
+uint8_t
 perform(void) {
     if (act_list) {
+        if (opt_local)
+            listDir("/var/npkg.local");
+
+        if (opt_repo) {
+            getIndex();
+            catFile("/var/npkg.index");
+        }
     }
 
     else if (act_install) {
-        if(!
-        getIndex())
-        if(!
-        prepInstall(packages[0]))
-        if(!
-        fetch())
-        unPack(sPacArchive);
+        if (getIndex())               return 1;
+        if (prepInstall(packages[0])) return 1;
+        if (fetch())                  return 1;
+        if (unPack(sPacArchive))      return 1;
         addLocalPackageFile(sLocalPac);
     }
 
@@ -40,6 +46,8 @@ perform(void) {
 
     else if (act_version) {
     }
+
+    return 0;
 }
 
 /*
