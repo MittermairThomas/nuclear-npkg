@@ -129,7 +129,14 @@ decideAction (int argc, char* argv[]) {
 
             //Source & Target
             if (!(strncmp(argv[i], "--src=", 6))) {
-                sprintf(sSourceRoot, "%s", strchr(argv[i], '=') +1);
+                if (opt_repo)
+                    sprintf(sSourceRoot, "%s", strchr(argv[i], '=') +1);
+
+                //if (opt_local)
+                    //sprintf();
+
+                else
+                    printf("\033[31mError: No option for --src given\033[0m\n");
             }
                  
             if (!(strncmp(argv[i], "--target=", 9))) {
