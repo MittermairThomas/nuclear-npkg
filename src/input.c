@@ -3,16 +3,16 @@
 char* packages[1024] = {'\0'}; //Stores packages given by user
 
 //These flags determan the action taken
-uint8_t act_list = 0; //List local packages ore repo ->flag: -l
-uint8_t act_install = 0; //Install package           ->flag: -i
-uint8_t act_remove = 0; //Remove package             ->flag: -r
-uint8_t act_version = 0; //Print version of npkg     ->flag: -v
+uint8_t act_list = 0; //List local packages ore repo ->flag: -l --list
+uint8_t act_install = 0; //Install package           ->flag: -i --install
+uint8_t act_remove = 0; //Remove package             ->flag: -r --remove
+uint8_t act_version = 0; //Print version of npkg     ->flag: -v --version
 
 //These flags give options for the actions
-uint8_t opt_local = 1; //Used with -l                                 ->flag: -L
-uint8_t opt_repo = 0; //Used with -l                                  ->flag: -R
-uint8_t opt_update = 0; //Used for updating package, combined with -i ->flag: -U
-uint8_t opt_purge = 0; //Used with -r, remove all configs etc.        ->flag: -P
+uint8_t opt_local = 0; //Used with -l                                 ->flag: -L --local
+uint8_t opt_repo = 0; //Used with -l                                  ->flag: -R --repo
+uint8_t opt_update = 0; //Used for updating package, combined with -i ->flag: -U --upate
+uint8_t opt_purge = 0; //Used with -r, remove all configs etc.        ->flag: -P --purge
 
 /*
 Perfors Action based on flags
@@ -92,7 +92,40 @@ decideAction (int argc, char* argv[]) {
     for (i = 1; i < argc; i++) {
         if (argv[i][0] != '-')
             continue;
+        
 
+        //Argunemts using "--"
+        if (argv[i][1] == '-') {
+            //Actions
+            if (!strncmp(argv[i], "--list", 6))
+                act_list = 1;
+
+            if (!strncmp(argv[i], "--install", 9))
+                act_install = 1;
+            
+            if (!strncmp(argv[i], "--remove", 8))
+                act_remove = 1;
+
+            if (!strncmp(argv[i], "--version", 9))
+                act_version = 1;
+            
+            //Options
+            if (!strncmp(argv[i], "--local", 7))
+                opt_local = 1;
+
+            if (!strncmp(argv[i], "--repo", 6))
+                opt_repo = 1;
+            
+            if (!strncmp(argv[i], "--update", 8))
+                opt_update = 1;
+
+            if (!strncmp(argv[i], "--purge", 7))
+                opt_purge = 1;
+            
+            continue;
+        }
+        
+        //Arguments using "-"
         for (j = 1; argv[i][j] != '\0'; j++) {
             switch (argv[i][j]) {
                 case 'l':
@@ -133,4 +166,7 @@ decideAction (int argc, char* argv[]) {
             }
         }
     }
+
+    if (!(act_list | act_version | act_remove | act_install))
+        printf("\033[31mError: No action given\033[0m\n");
 }
