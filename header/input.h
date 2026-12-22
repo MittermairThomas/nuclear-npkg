@@ -16,6 +16,7 @@ extern uint8_t opt_local; //Used with -l                                 ->flag:
 extern uint8_t opt_repo; //Used with -l                                  ->flag: -R
 extern uint8_t opt_update; //Used for updating package, combined with -i ->flag: -U
 extern uint8_t opt_purge; //Used with -r, remove all configs etc.        ->flag: -P
+extern uint8_t opt_force; //Force action                                 ->flag: -F --force
 
 /*
 Sets flags for action and options

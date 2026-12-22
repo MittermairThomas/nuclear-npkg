@@ -13,6 +13,7 @@ uint8_t opt_local = 0; //Used with -l                                 ->flag: -L
 uint8_t opt_repo = 0; //Used with -l                                  ->flag: -R --repo
 uint8_t opt_update = 0; //Used for updating package, combined with -i ->flag: -U --upate
 uint8_t opt_purge = 0; //Used with -r, remove all configs etc.        ->flag: -P --purge
+uint8_t opt_force = 0; //Force action                                 ->flag: -F --force
 
 /*
 Perfors Action based on flags
@@ -121,6 +122,18 @@ decideAction (int argc, char* argv[]) {
 
             if (!strncmp(argv[i], "--purge", 7))
                 opt_purge = 1;
+
+            if (!strncmp(argv[i], "--force", 7))
+                opt_force = 1;
+
+
+            //Source & Target
+            if (!(strncmp(argv[i], "--src=", 6))) {
+                sprintf(sSourceRoot, "%s", strchr(argv[i], '=') +1);
+            }
+                 
+            if (!(strncmp(argv[i], "--target=", 9))) {
+            }
             
             continue;
         }
@@ -159,6 +172,10 @@ decideAction (int argc, char* argv[]) {
 
                 case 'P':
                     opt_purge = 1;
+                    break;
+
+                case 'F':
+                    opt_force = 1;
                     break;
 
                 default:

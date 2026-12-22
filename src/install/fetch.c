@@ -7,7 +7,7 @@ char sPacArchive[1024] = {'\0'}; //Package witch .d.tar extension
 static char sLocalPacDir[1024] = "/var/npkg.local";
 
 //Online source server
-static char sSourceRoot[1024] = "http://localhost:8000/";
+char sSourceRoot[1024] = "http://localhost:8000/";
 
 static char sSource[2048] = {'\0'}; //Link to package
 
