@@ -7,7 +7,7 @@ char sPacArchive[1024] = {'\0'}; //Package witch .d.tar extension
 static char sLocalPacDir[1024] = "/var/npkg.local";
 
 //Online source server
-char sSourceRoot[1024] = "http://localhost:8000/";
+char sSourceRoot[1024] = STD_REPO;
 
 static char sSource[2048] = {'\0'}; //Link to package
 
@@ -28,7 +28,7 @@ prepInstall (const char _sPacName[]) {
 
     //Check if package is already installed
     FILE* pacExists = fopen(sLocalPac, "r");
-    if (pacExists != NULL && !opt_update) {
+    if (pacExists != NULL && !(opt_update | opt_force)) {
         printf("\033[31mError: Package %s already exists\033[0m\n", _sPacName);
         return 1;
     }

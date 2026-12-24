@@ -15,6 +15,9 @@ uint8_t opt_update = 0; //Used for updating package, combined with -i ->flag: -U
 uint8_t opt_purge = 0; //Used with -r, remove all configs etc.        ->flag: -P --purge
 uint8_t opt_force = 0; //Force action                                 ->flag: -F --force
 
+//Other flags
+uint8_t nonStdRepo = 0; //Set 1 if a non standert repo is given
+
 /*
 Perfors Action based on flags
 Parameter: None
@@ -24,9 +27,17 @@ Return:
 */
 uint8_t
 perform(void) {
+    char** ppEirEntry;
+
+    uint8_t i = 0;
+
     if (act_list) {
-        if (opt_local)
-            listDir("/var/npkg.local");
+        if (opt_local) {
+            ppEirEntry = listDir("/var/npkg.local");
+            
+            while (ppEirEntry[i] != NULL)
+                printf("%s\n", ppEirEntry[i++]);
+        }
 
         if (opt_repo) {
             getIndex();
@@ -35,11 +46,13 @@ perform(void) {
     }
 
     else if (act_install) {
-        if (getIndex())               return 1;
-        if (prepInstall(packages[0])) return 1;
-        if (fetch())                  return 1;
-        if (unPack(sPacArchive))      return 1;
-        addLocalPackageFile(sLocalPac);
+        if (!opt_local) {
+            if (getIndex())               return 1;
+            if (prepInstall(packages[0])) return 1;
+            if (fetch())                  return 1;
+            if (unPack(sPacArchive))      return 1;
+            addLocalPackageFile(sLocalPac);
+        }
     }
 
     else if (act_remove) {
@@ -129,18 +142,12 @@ decideAction (int argc, char* argv[]) {
 
             //Source & Target
             if (!(strncmp(argv[i], "--src=", 6))) {
-                if (opt_repo)
-                    sprintf(sSourceRoot, "%s", strchr(argv[i], '=') +1);
-
-                //if (opt_local)
-                    //sprintf();
-
-                else
-                    printf("\033[31mError: No option for --src given\033[0m\n");
+                nonStdRepo = 1;
+                sprintf(sSourceRoot, "%s", strchr(argv[i], '=') + 1);
             }
                  
-            if (!(strncmp(argv[i], "--target=", 9))) {
-            }
+            if (!(strncmp(argv[i], "--target=", 9)))
+                nonStdRepo = 1;
             
             continue;
         }
@@ -193,4 +200,8 @@ decideAction (int argc, char* argv[]) {
 
     if (!(act_list | act_version | act_remove | act_install))
         printf("\033[31mError: No action given\033[0m\n");
+
+    if (act_install && !(opt_repo | opt_local) && nonStdRepo)
+        opt_repo = 1;
+
 }

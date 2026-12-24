@@ -1,6 +1,8 @@
 #ifndef FETCH_H
 #define FETCH_H
 
+#define STD_REPO "http://localhost:8000/"
+
 #include <stdint.h>
 
 //Path to lacal file

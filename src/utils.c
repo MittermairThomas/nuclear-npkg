@@ -3,16 +3,20 @@
 /*
 list directory
 Parameter: Path to directory
-Return:
-    0: Sucsess
-    1: Error
+Return: Pointer to arrays
 */
-uint8_t
+char**
 listDir (const char _sPath[]) {
+    char** ppStringArray = NULL;
+
+    size_t i = 0;
+
+    ppStringArray = (char**) malloc(sizeof(char*));
+
     DIR *pDir = opendir(_sPath);
     if(pDir == NULL) {
         printf("\033[31mError: Dirhanler faild\033[0m\n");
-        return 1;
+        return NULL;
     }
 
     struct dirent* pEntry;
@@ -22,13 +26,17 @@ listDir (const char _sPath[]) {
 
         if(!strcmp(pEntry->d_name, ".."))
             continue;
-
-        printf("%s\n", pEntry->d_name);
+        
+        ppStringArray = (char**) realloc(ppStringArray, (i +1) *sizeof(char*));
+        ppStringArray[i++] = pEntry->d_name;
     }
+    
+    ppStringArray = (char**) realloc(ppStringArray, (i +1) *sizeof(char*));
+    ppStringArray[i] = NULL;
 
     closedir(pDir);
 
-    return 0;
+    return ppStringArray;
 }
 
 /*

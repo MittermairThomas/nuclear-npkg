@@ -4,6 +4,7 @@
 //Includes
 #include "header/input.h"
 #include "header/utils.h"
+#include "header/track.h"
 
 #include "header/install/install.h"
 #include "header/install/fetch.h"

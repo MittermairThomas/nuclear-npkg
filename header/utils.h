@@ -4,11 +4,9 @@
 /*
 List directory
 Parameter: Path to directory
-Return:
-    0: Sucsess
-    1: Error
+Return: Pointer to arrays
 */
-uint8_t listDir(const char _sPath[]);
+extern char** listDir(const char _sPath[]);
 
 /*
 Concatonate a file
@@ -17,7 +15,7 @@ Return:
     0: Sucsess
     1: Error
 */
-uint8_t catFile(const char _sPath[]);
+extern uint8_t catFile(const char _sPath[]);
 
 /*
 Unpacks .tar file
