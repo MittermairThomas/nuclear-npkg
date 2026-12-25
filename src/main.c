@@ -12,8 +12,7 @@ main (int argc, char* argv[]) {
     decideAction(argc, argv);
     decidePac(argc, argv);
 
-    if(perform()) return 1;
+    if (perform()) return 1;   
     
     return 0;
 }
-

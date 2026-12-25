@@ -1,0 +1,13 @@
+--Version
+
+--Source
+
+--Option-flags
+
+--Dependences
+
+--Dependence-of
+
+--User-info
+->Packages installed by user dirctly via npkg --install list them self
+  under "--Depedndece of"

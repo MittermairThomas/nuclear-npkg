@@ -51,7 +51,6 @@ perform(void) {
             if (prepInstall(packages[0])) return 1;
             if (fetch())                  return 1;
             if (unPack(sPacArchive))      return 1;
-            addLocalPackageFile(sLocalPac);
         }
     }
 
